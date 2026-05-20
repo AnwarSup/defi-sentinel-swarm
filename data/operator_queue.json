@@ -1,6 +1,102 @@
 [
-  {"incident_id":"INC-2401","protocol":"LQD Finance","severity":"critical","status":"new","age_minutes":138,"owner":"unassigned","sla_risk":"high","next_action":"Acknowledge + open oracle desync runbook"},
-  {"incident_id":"INC-2402","protocol":"PegWatch USD","severity":"elevated","status":"acknowledged","age_minutes":170,"owner":"ops-sentry","sla_risk":"medium","next_action":"Track peg recovery"},
-  {"incident_id":"INC-2403","protocol":"Governex","severity":"elevated","status":"triaged","age_minutes":216,"owner":"risk-ops","sla_risk":"medium","next_action":"Run governance simulation"},
-  {"incident_id":"INC-2404","protocol":"LendGrid","severity":"elevated","status":"new","age_minutes":88,"owner":"unassigned","sla_risk":"medium","next_action":"Assess liquidity refill probability"}
+  {
+    "incident_id": "INC-2402",
+    "protocol": "PegWatch USD",
+    "severity": "elevated",
+    "status": "acknowledged",
+    "age_minutes": 90,
+    "owner": "ops-sentry",
+    "sla_risk": "medium",
+    "next_action": "Increase monitoring cadence, rebalance liquidity routing, notify treasury operations."
+  },
+  {
+    "incident_id": "INC-2403",
+    "protocol": "Governex",
+    "severity": "elevated",
+    "status": "triaged",
+    "age_minutes": 90,
+    "owner": "risk-ops",
+    "sla_risk": "medium",
+    "next_action": "Review governance proposal, run stress simulation, and prepare circuit-breaker response."
+  },
+  {
+    "incident_id": "INC-2404",
+    "protocol": "LendGrid",
+    "severity": "elevated",
+    "status": "acknowledged",
+    "age_minutes": 90,
+    "owner": "ops-demo",
+    "sla_risk": "medium",
+    "next_action": "Alert treasury desk, monitor liquidity backfill, and review borrow concentration."
+  },
+  {
+    "incident_id": "INC-2405",
+    "protocol": "BridgePulse",
+    "severity": "elevated",
+    "status": "new",
+    "age_minutes": 90,
+    "owner": "unassigned",
+    "sla_risk": "medium",
+    "next_action": "Validate bridge contracts, slow large withdrawals, and inspect relayer backlog."
+  },
+  {
+    "incident_id": "INC-2406",
+    "protocol": "VaultMesh",
+    "severity": "elevated",
+    "status": "triaged",
+    "age_minutes": 90,
+    "owner": "risk-bot",
+    "sla_risk": "medium",
+    "next_action": "Reduce leverage caps and run unwind sensitivity simulation."
+  },
+  {
+    "incident_id": "INC-2407",
+    "protocol": "YieldForge",
+    "severity": "normal",
+    "status": "monitoring",
+    "age_minutes": 90,
+    "owner": "yield-ops",
+    "sla_risk": "low",
+    "next_action": "Rebalance routing weights and monitor APY normalization."
+  },
+  {
+    "incident_id": "INC-2409",
+    "protocol": "LQD Finance",
+    "severity": "critical",
+    "status": "escalated",
+    "age_minutes": 90,
+    "owner": "lead-operator",
+    "sla_risk": "high",
+    "next_action": "Keep emergency monitoring active and widen liquidation throttles."
+  },
+  {
+    "incident_id": "INC-2410",
+    "protocol": "Governex",
+    "severity": "elevated",
+    "status": "new",
+    "age_minutes": 90,
+    "owner": "unassigned",
+    "sla_risk": "medium",
+    "next_action": "Map delegate links and apply governance risk review."
+  },
+  {
+    "incident_id": "INC-2411",
+    "protocol": "PegWatch USD",
+    "severity": "elevated",
+    "status": "monitoring",
+    "age_minutes": 90,
+    "owner": "ops-sentry",
+    "sla_risk": "medium",
+    "next_action": "Throttle large redemptions and provision backup liquidity lanes."
+  },
+  {
+    "incident_id": "INC-2412",
+    "protocol": "BridgePulse",
+    "severity": "normal",
+    "status": "triaged",
+    "age_minutes": 90,
+    "owner": "bridge-ops",
+    "sla_risk": "low",
+    "next_action": "Scale relayer workers and inspect validator confirmation path."
+  }
 ]

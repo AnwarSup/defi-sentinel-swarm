@@ -1,5 +1,5 @@
 from backend.swarm import build_swarm, run_swarm
-from backend.app import incidents, protocols, overview
+from backend.app import incidents, protocols, overview, acknowledge_incident, resolve_incident, OperatorActionBody
 
 def test_swarm_returns_status():
     result = run_swarm(build_swarm(), {
@@ -17,3 +17,10 @@ def test_api_data_loaders():
     assert overview()["active_incidents"] >= 1
     assert incidents()["count"] >= 1
     assert protocols()["count"] >= 1
+
+
+def test_operator_actions_update_status():
+    ack = acknowledge_incident("INC-2401", OperatorActionBody(actor="tester", note="ack test"))
+    assert ack["item"]["status"] == "acknowledged"
+    res = resolve_incident("INC-2401", OperatorActionBody(actor="tester", note="resolve test"))
+    assert res["item"]["status"] == "resolved"

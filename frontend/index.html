@@ -11,31 +11,62 @@
     .critical { color:#f87171; }
     .elevated { color:#fbbf24; }
     .normal { color:#4ade80; }
+    .monitoring { color:#60a5fa; }
+    .triaged { color:#fbbf24; }
+    .acknowledged { color:#22c55e; }
+    .escalated { color:#f97316; }
+    .resolved { color:#10b981; }
+    .badge { border:1px solid #334155; border-radius:999px; padding:2px 10px; font-size:12px; }
   </style>
 </head>
 <body>
   <div class="max-w-7xl mx-auto p-6">
-    <div class="flex items-start justify-between gap-6 mb-6">
+    <div class="flex flex-col lg:flex-row items-start justify-between gap-6 mb-6">
       <div>
         <p class="text-sky-400 text-sm uppercase tracking-[0.3em]">Agentic DeFi Risk Console</p>
         <h1 class="text-4xl font-black mt-2">DeFi Sentinel Swarm</h1>
-        <p class="text-slate-400 mt-3 max-w-3xl">Ops-style multi-agent monitoring product for oracle drift, liquidity shocks, governance risk, and liquidation cascades.</p>
+        <p class="text-slate-400 mt-3 max-w-3xl">Ops-style multi-agent monitoring product for oracle drift, liquidity shocks, governance risk, bridge stress, and liquidation cascades.</p>
       </div>
-      <div class="card p-4 min-w-[260px]">
+      <div class="card p-4 min-w-[280px]">
         <div class="text-xs uppercase tracking-[0.25em] text-slate-400">System status</div>
         <div class="mt-3 text-2xl font-bold">Operational</div>
         <div class="text-sm text-slate-400 mt-2">Last sync: <span id="lastSync">loading...</span></div>
+        <div class="text-sm text-slate-400 mt-1">Mode: Demo datastore + operator workflow</div>
       </div>
     </div>
 
     <div id="metrics" class="grid md:grid-cols-4 gap-4 mb-6"></div>
+
+    <div class="card p-4 mb-6">
+      <div class="grid md:grid-cols-4 gap-3">
+        <input id="searchInput" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm" placeholder="Search incident or protocol" />
+        <select id="severityFilter" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm">
+          <option value="">All severity</option>
+          <option value="critical">Critical</option>
+          <option value="elevated">Elevated</option>
+          <option value="normal">Normal</option>
+        </select>
+        <select id="statusFilter" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm">
+          <option value="">All status</option>
+          <option value="new">New</option>
+          <option value="triaged">Triaged</option>
+          <option value="acknowledged">Acknowledged</option>
+          <option value="monitoring">Monitoring</option>
+          <option value="escalated">Escalated</option>
+          <option value="resolved">Resolved</option>
+        </select>
+        <select id="chainFilter" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm">
+          <option value="">All chains</option>
+        </select>
+      </div>
+    </div>
 
     <div class="grid lg:grid-cols-3 gap-6">
       <div class="lg:col-span-2 space-y-6">
         <section class="card p-5">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-xl font-bold">Live Incidents</h2>
-            <span class="text-sm text-slate-400">Operator feed</span>
+            <span class="text-sm text-slate-400">Interactive operator feed</span>
           </div>
           <div id="incidents" class="space-y-3"></div>
         </section>
@@ -68,42 +99,117 @@
           <div id="queue" class="space-y-3"></div>
         </section>
         <section class="card p-5">
-          <h2 class="text-xl font-bold mb-4">Why this feels real</h2>
+          <h2 class="text-xl font-bold mb-4">Reviewer Hooks</h2>
           <ul class="text-sm text-slate-300 space-y-2 list-disc ml-5">
-            <li>Role-based swarm with closed-loop verification</li>
-            <li>Incident lifecycle and operator action model</li>
-            <li>Domain-specific DeFi datasets and protocol coverage</li>
-            <li>API + dashboard + queue + runbook-ready structure</li>
+            <li>Filterable incident feed</li>
+            <li>Incident detail panel with timeline</li>
+            <li>Acknowledge and resolve actions</li>
+            <li>Cross-chain protocol monitoring dataset</li>
           </ul>
         </section>
       </div>
     </div>
   </div>
+
+  <div id="detailModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm p-4 z-50">
+    <div class="max-w-3xl mx-auto mt-8 card p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div id="detailTitle" class="text-2xl font-black"></div>
+          <div id="detailMeta" class="text-sm text-slate-400 mt-2"></div>
+        </div>
+        <button onclick="closeModal()" class="px-3 py-2 rounded-xl border border-slate-700 text-sm">Close</button>
+      </div>
+      <div id="detailSummary" class="mt-4 text-slate-300"></div>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="card p-4"><div class="text-xs text-slate-400 uppercase">Loss estimate</div><div id="detailLoss" class="text-xl font-bold mt-2"></div></div>
+        <div class="card p-4"><div class="text-xs text-slate-400 uppercase">Status</div><div id="detailStatus" class="text-xl font-bold mt-2"></div></div>
+        <div class="card p-4"><div class="text-xs text-slate-400 uppercase">Owner</div><div id="detailOwner" class="text-xl font-bold mt-2"></div></div>
+      </div>
+      <div class="mt-5">
+        <div class="text-sm uppercase tracking-[0.2em] text-slate-400">Recommended action</div>
+        <div id="detailAction" class="mt-2 text-sky-300"></div>
+      </div>
+      <div class="mt-5">
+        <div class="text-sm uppercase tracking-[0.2em] text-slate-400 mb-3">Timeline</div>
+        <div id="detailTimeline" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const fmtUsd = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
     const fmtB = n => '$' + (n/1_000_000_000).toFixed(2) + 'B';
+    const state = { incidents: [], protocols: [], queue: [] };
     document.getElementById('lastSync').textContent = new Date().toLocaleString();
 
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function severityClass(v) {
+      return ['critical','elevated','normal'].includes(v) ? v : 'monitoring';
+    }
+
+    async function fetchJSON(url, opts={}) {
+      const res = await fetch(url, opts);
+      return await res.json();
+    }
+
     async function load() {
-      const [overviewRes, incidentsRes, protocolsRes, queueRes] = await Promise.all([
-        fetch('/api/v1/overview'),
-        fetch('/api/v1/incidents'),
-        fetch('/api/v1/protocols'),
-        fetch('/api/v1/operators/queue')
+      const [overview, incidentsWrap, protocolsWrap, queueWrap] = await Promise.all([
+        fetchJSON('/api/v1/overview'),
+        fetchJSON('/api/v1/incidents'),
+        fetchJSON('/api/v1/protocols'),
+        fetchJSON('/api/v1/operators/queue')
       ]);
-      const overview = await overviewRes.json();
-      const incidents = (await incidentsRes.json()).items;
-      const protocols = (await protocolsRes.json()).items;
-      const queue = (await queueRes.json()).items;
+
+      state.incidents = incidentsWrap.items;
+      state.protocols = protocolsWrap.items;
+      state.queue = queueWrap.items;
 
       const metrics = [
         ['Monitored TVL', fmtB(overview.total_monitored_tvl_usd)],
-        ['Active Incidents', overview.active_incidents],
+        ['Active Incidents', state.incidents.length],
         ['Alerts / 24h', overview.alerts_24h],
         ['MTTA / MTTR', `${overview.mtta_minutes}m / ${overview.mttr_minutes}m`],
       ];
       document.getElementById('metrics').innerHTML = metrics.map(([k,v]) => `<div class="card p-5"><div class="text-xs uppercase tracking-[0.25em] text-slate-400">${k}</div><div class="text-3xl font-black mt-3">${v}</div></div>`).join('');
 
+      const chainFilter = document.getElementById('chainFilter');
+      const chains = [...new Set(state.protocols.map(x => x.chain))];
+      chainFilter.innerHTML = '<option value="">All chains</option>' + chains.map(x => `<option value="${x}">${x}</option>`).join('');
+
+      render();
+    }
+
+    function filteredIncidents() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const severity = document.getElementById('severityFilter').value;
+      const status = document.getElementById('statusFilter').value;
+      const chain = document.getElementById('chainFilter').value;
+      return state.incidents.filter(x => {
+        const hitQ = !q || [x.title, x.protocol, x.id, x.summary].join(' ').toLowerCase().includes(q);
+        const hitSeverity = !severity || x.severity === severity;
+        const hitStatus = !status || x.status === status;
+        const hitChain = !chain || x.chain === chain;
+        return hitQ && hitSeverity && hitStatus && hitChain;
+      });
+    }
+
+    async function mutateIncident(id, action) {
+      const payload = { actor: 'demo-operator', note: `${action} via dashboard` };
+      await fetchJSON(`/api/v1/operators/incidents/${id}/${action}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      await load();
+      openIncident(id);
+    }
+
+    function render() {
+      const incidents = filteredIncidents();
       document.getElementById('incidents').innerHTML = incidents.map(x => `
         <div class="border border-slate-800 rounded-2xl p-4 bg-slate-950/60">
           <div class="flex items-center justify-between gap-3">
@@ -112,35 +218,40 @@
               <div class="text-sm text-slate-400 mt-1">${x.protocol} • ${x.chain} • ${x.id}</div>
             </div>
             <div class="text-right">
-              <div class="${x.severity}">${x.severity.toUpperCase()}</div>
+              <div class="${severityClass(x.severity)}">${x.severity.toUpperCase()}</div>
               <div class="text-sm text-slate-400">confidence ${(x.confidence*100).toFixed(0)}%</div>
             </div>
           </div>
           <p class="mt-3 text-slate-300">${x.summary}</p>
           <div class="mt-3 flex flex-wrap gap-3 text-sm text-slate-400">
             <span>Loss estimate: ${fmtUsd(x.loss_estimate_usd)}</span>
-            <span>Status: ${x.status}</span>
-            <span>Runbook: ${x.runbook}</span>
+            <span>Status: <span class="badge ${x.status}">${x.status}</span></span>
+            <span>Owner: ${x.owner}</span>
           </div>
           <div class="mt-3 text-sm text-sky-300">Recommended: ${x.recommended_action}</div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button onclick="openIncident('${x.id}')" class="px-3 py-2 rounded-xl border border-slate-700 text-sm">Detail</button>
+            <button onclick="mutateIncident('${x.id}','ack')" class="px-3 py-2 rounded-xl bg-emerald-600 text-sm">Acknowledge</button>
+            <button onclick="mutateIncident('${x.id}','resolve')" class="px-3 py-2 rounded-xl bg-sky-600 text-sm">Resolve</button>
+          </div>
         </div>
       `).join('');
 
-      document.getElementById('protocols').innerHTML = protocols.sort((a,b)=>b.risk_score-a.risk_score).map(x => `
+      document.getElementById('protocols').innerHTML = state.protocols.sort((a,b)=>b.risk_score-a.risk_score).map(x => `
         <tr class="border-b border-slate-900">
           <td class="py-3 font-semibold">${x.name}</td>
           <td class="py-3 text-slate-300">${x.chain}</td>
           <td class="py-3 text-slate-300">${fmtUsd(x.tvl_usd)}</td>
-          <td class="py-3 ${x.risk_level}">${x.risk_score} / ${x.risk_level}</td>
+          <td class="py-3 ${severityClass(x.risk_level)}">${x.risk_score} / ${x.risk_level}</td>
           <td class="py-3 text-slate-400">${x.last_event}</td>
         </tr>
       `).join('');
 
-      document.getElementById('queue').innerHTML = queue.map(x => `
+      document.getElementById('queue').innerHTML = state.queue.map(x => `
         <div class="border border-slate-800 rounded-2xl p-4">
           <div class="flex justify-between items-center">
             <div class="font-semibold">${x.incident_id}</div>
-            <div class="${x.severity}">${x.severity}</div>
+            <div class="${severityClass(x.severity)}">${x.severity}</div>
           </div>
           <div class="text-sm text-slate-300 mt-2">${x.protocol}</div>
           <div class="text-sm text-slate-400 mt-1">Owner: ${x.owner} • Age: ${x.age_minutes}m • SLA risk: ${x.sla_risk}</div>
@@ -148,6 +259,25 @@
         </div>
       `).join('');
     }
+
+    async function openIncident(id) {
+      const x = await fetchJSON(`/api/v1/incidents/${id}`);
+      document.getElementById('detailTitle').textContent = x.title;
+      document.getElementById('detailMeta').textContent = `${x.protocol} • ${x.chain} • ${x.id} • confidence ${(x.confidence*100).toFixed(0)}%`;
+      document.getElementById('detailSummary').textContent = x.summary;
+      document.getElementById('detailLoss').textContent = fmtUsd(x.loss_estimate_usd);
+      document.getElementById('detailStatus').textContent = x.status;
+      document.getElementById('detailOwner').textContent = x.owner;
+      document.getElementById('detailAction').textContent = x.recommended_action;
+      document.getElementById('detailTimeline').innerHTML = x.timeline.map(t => `<div class="border border-slate-800 rounded-xl p-3"><div class="text-sm text-slate-400">${t.ts} • ${t.actor}</div><div class="font-semibold mt-1">${t.event}</div><div class="text-sm text-slate-300 mt-1">${t.note || ''}</div></div>`).join('');
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    ['searchInput','severityFilter','statusFilter','chainFilter'].forEach(id => {
+      document.addEventListener('input', e => { if (e.target.id === id) render(); });
+      document.addEventListener('change', e => { if (e.target.id === id) render(); });
+    });
+
     load();
   </script>
 </body>

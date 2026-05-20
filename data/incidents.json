@@ -1,80 +1,312 @@
 [
   {
-    "id":"INC-2401",
-    "title":"Oracle deviation drives liquidation cluster on LQD Finance",
-    "protocol_slug":"lqd-finance",
-    "protocol":"LQD Finance",
-    "chain":"Ethereum",
-    "severity":"critical",
-    "status":"new",
-    "confidence":0.93,
-    "loss_estimate_usd":12400000,
-    "owner":"unassigned",
-    "detected_at":"2026-05-20T09:14:00Z",
-    "summary":"Oracle price feed drifted 7.9% from reference markets while collateral liquidations accelerated across top vault cohorts.",
-    "recommended_action":"Pause risky market, validate oracle quorum, publish incident notice, and widen collateral buffers.",
-    "runbook":"oracle-desync-critical",
-    "timeline":[
-      {"ts":"2026-05-20T09:14:00Z","event":"Oracle deviation breached threshold","actor":"OracleGuard"},
-      {"ts":"2026-05-20T09:17:00Z","event":"Liquidation cluster detected","actor":"LiquidationMapper"}
+    "id": "INC-2401",
+    "title": "Oracle deviation drives liquidation cluster on LQD Finance",
+    "protocol_slug": "lqd-finance",
+    "protocol": "LQD Finance",
+    "chain": "Ethereum",
+    "severity": "critical",
+    "status": "resolved",
+    "confidence": 0.93,
+    "loss_estimate_usd": 12400000,
+    "owner": "tester",
+    "detected_at": "2026-05-20T09:14:00Z",
+    "summary": "Oracle price feed drifted 7.9% from reference markets while collateral liquidations accelerated across top vault cohorts.",
+    "recommended_action": "Pause risky market, validate oracle quorum, publish incident notice, and widen collateral buffers.",
+    "runbook": "oracle-desync-critical",
+    "timeline": [
+      {
+        "ts": "2026-05-20T09:14:00Z",
+        "event": "Oracle deviation breached threshold",
+        "actor": "OracleGuard"
+      },
+      {
+        "ts": "2026-05-20T09:17:00Z",
+        "event": "Liquidation cluster detected",
+        "actor": "LiquidationMapper"
+      },
+      {
+        "ts": "2026-05-20T11:30:00Z",
+        "event": "Incident acknowledged",
+        "actor": "tester",
+        "note": "ack test"
+      },
+      {
+        "ts": "2026-05-20T11:45:00Z",
+        "event": "Incident resolved",
+        "actor": "tester",
+        "note": "resolve test"
+      }
     ]
   },
   {
-    "id":"INC-2402",
-    "title":"Stablecoin peg stress building on PegWatch USD",
-    "protocol_slug":"pegwatch",
-    "protocol":"PegWatch USD",
-    "chain":"Arbitrum",
-    "severity":"elevated",
-    "status":"acknowledged",
-    "confidence":0.87,
-    "loss_estimate_usd":3900000,
-    "owner":"ops-sentry",
-    "detected_at":"2026-05-20T08:42:00Z",
-    "summary":"Deviation expanded to 2.8% while liquidity depth on primary exit pools fell 18% within one hour.",
-    "recommended_action":"Increase monitoring cadence, rebalance liquidity routing, notify treasury operations.",
-    "runbook":"stablecoin-depeg-response",
-    "timeline":[
-      {"ts":"2026-05-20T08:42:00Z","event":"Peg deviation crossed elevated threshold","actor":"OracleGuard"},
-      {"ts":"2026-05-20T08:49:00Z","event":"Incident acknowledged","actor":"ops-sentry"}
+    "id": "INC-2402",
+    "title": "Stablecoin peg stress building on PegWatch USD",
+    "protocol_slug": "pegwatch",
+    "protocol": "PegWatch USD",
+    "chain": "Arbitrum",
+    "severity": "elevated",
+    "status": "acknowledged",
+    "confidence": 0.87,
+    "loss_estimate_usd": 3900000,
+    "owner": "ops-sentry",
+    "detected_at": "2026-05-20T08:42:00Z",
+    "summary": "Deviation expanded to 2.8% while liquidity depth on primary exit pools fell 18% within one hour.",
+    "recommended_action": "Increase monitoring cadence, rebalance liquidity routing, notify treasury operations.",
+    "runbook": "stablecoin-depeg-response",
+    "timeline": [
+      {
+        "ts": "2026-05-20T08:42:00Z",
+        "event": "Peg deviation crossed elevated threshold",
+        "actor": "OracleGuard"
+      },
+      {
+        "ts": "2026-05-20T08:49:00Z",
+        "event": "Incident acknowledged",
+        "actor": "ops-sentry"
+      }
     ]
   },
   {
-    "id":"INC-2403",
-    "title":"Governance vote may loosen liquidation guardrails",
-    "protocol_slug":"governex",
-    "protocol":"Governex",
-    "chain":"Optimism",
-    "severity":"elevated",
-    "status":"triaged",
-    "confidence":0.79,
-    "loss_estimate_usd":2200000,
-    "owner":"risk-ops",
-    "detected_at":"2026-05-20T07:56:00Z",
-    "summary":"Emergency proposal introduces more aggressive borrowing caps without staggered rollout protections.",
-    "recommended_action":"Review governance proposal, run stress simulation, and prepare circuit-breaker response.",
-    "runbook":"governance-parameter-shift",
-    "timeline":[
-      {"ts":"2026-05-20T07:56:00Z","event":"Proposal risk flagged","actor":"GovernanceRisk"}
+    "id": "INC-2403",
+    "title": "Governance vote may loosen liquidation guardrails",
+    "protocol_slug": "governex",
+    "protocol": "Governex",
+    "chain": "Optimism",
+    "severity": "elevated",
+    "status": "triaged",
+    "confidence": 0.79,
+    "loss_estimate_usd": 2200000,
+    "owner": "risk-ops",
+    "detected_at": "2026-05-20T07:56:00Z",
+    "summary": "Emergency proposal introduces more aggressive borrowing caps without staggered rollout protections.",
+    "recommended_action": "Review governance proposal, run stress simulation, and prepare circuit-breaker response.",
+    "runbook": "governance-parameter-shift",
+    "timeline": [
+      {
+        "ts": "2026-05-20T07:56:00Z",
+        "event": "Proposal risk flagged",
+        "actor": "GovernanceRisk"
+      }
     ]
   },
   {
-    "id":"INC-2404",
-    "title":"Whale withdrawals compress LendGrid pool depth",
-    "protocol_slug":"lendgrid",
-    "protocol":"LendGrid",
-    "chain":"Ethereum",
-    "severity":"elevated",
-    "status":"new",
-    "confidence":0.81,
-    "loss_estimate_usd":1800000,
-    "owner":"unassigned",
-    "detected_at":"2026-05-20T10:04:00Z",
-    "summary":"Top three wallets removed 18% of active pool liquidity in twelve minutes, raising slippage and insolvency sensitivity.",
-    "recommended_action":"Alert treasury desk, monitor liquidity backfill, and review borrow concentration.",
-    "runbook":"liquidity-crunch-response",
-    "timeline":[
-      {"ts":"2026-05-20T10:04:00Z","event":"Liquidity withdrawal anomaly detected","actor":"LiquidityScout"}
+    "id": "INC-2404",
+    "title": "Whale withdrawals compress LendGrid pool depth",
+    "protocol_slug": "lendgrid",
+    "protocol": "LendGrid",
+    "chain": "Ethereum",
+    "severity": "elevated",
+    "status": "acknowledged",
+    "confidence": 0.81,
+    "loss_estimate_usd": 1800000,
+    "owner": "ops-demo",
+    "detected_at": "2026-05-20T10:04:00Z",
+    "summary": "Top three wallets removed 18% of active pool liquidity in twelve minutes, raising slippage and insolvency sensitivity.",
+    "recommended_action": "Alert treasury desk, monitor liquidity backfill, and review borrow concentration.",
+    "runbook": "liquidity-crunch-response",
+    "timeline": [
+      {
+        "ts": "2026-05-20T10:04:00Z",
+        "event": "Liquidity withdrawal anomaly detected",
+        "actor": "LiquidityScout"
+      },
+      {
+        "ts": "2026-05-20T11:30:00Z",
+        "event": "Incident acknowledged",
+        "actor": "ops-demo",
+        "note": "dashboard ack"
+      }
+    ]
+  },
+  {
+    "id": "INC-2405",
+    "title": "BridgePulse outflow spike suggests bridge stress",
+    "protocol_slug": "bridgepulse",
+    "protocol": "BridgePulse",
+    "chain": "Polygon",
+    "severity": "elevated",
+    "status": "new",
+    "confidence": 0.76,
+    "loss_estimate_usd": 2600000,
+    "owner": "unassigned",
+    "detected_at": "2026-05-20T09:48:00Z",
+    "summary": "Cross-chain bridge net outflows widened 4.1 sigma above seven-day baseline with relayer lag increasing.",
+    "recommended_action": "Validate bridge contracts, slow large withdrawals, and inspect relayer backlog.",
+    "runbook": "bridge-outflow-response",
+    "timeline": [
+      {
+        "ts": "2026-05-20T09:48:00Z",
+        "event": "Bridge anomaly detected",
+        "actor": "LiquidityScout"
+      }
+    ]
+  },
+  {
+    "id": "INC-2406",
+    "title": "VaultMesh collateral concentration raises unwind risk",
+    "protocol_slug": "vaultmesh",
+    "protocol": "VaultMesh",
+    "chain": "Base",
+    "severity": "elevated",
+    "status": "triaged",
+    "confidence": 0.74,
+    "loss_estimate_usd": 1400000,
+    "owner": "risk-bot",
+    "detected_at": "2026-05-20T06:26:00Z",
+    "summary": "Collateral concentration in top whale cohorts rose materially after rapid leveraged loop growth across one vault segment.",
+    "recommended_action": "Reduce leverage caps and run unwind sensitivity simulation.",
+    "runbook": "collateral-concentration-response",
+    "timeline": [
+      {
+        "ts": "2026-05-20T06:26:00Z",
+        "event": "Concentration risk flagged",
+        "actor": "LiquidationMapper"
+      }
+    ]
+  },
+  {
+    "id": "INC-2407",
+    "title": "YieldForge routing imbalance threatens treasury yield quality",
+    "protocol_slug": "yieldforge",
+    "protocol": "YieldForge",
+    "chain": "Arbitrum",
+    "severity": "normal",
+    "status": "monitoring",
+    "confidence": 0.68,
+    "loss_estimate_usd": 540000,
+    "owner": "yield-ops",
+    "detected_at": "2026-05-20T05:55:00Z",
+    "summary": "Strategy router concentrated too much capital into one venue after short-lived APY spike.",
+    "recommended_action": "Rebalance routing weights and monitor APY normalization.",
+    "runbook": "yield-routing-rebalance",
+    "timeline": [
+      {
+        "ts": "2026-05-20T05:55:00Z",
+        "event": "Routing concentration warning",
+        "actor": "Verifier"
+      }
+    ]
+  },
+  {
+    "id": "INC-2408",
+    "title": "DexNova slippage anomaly points to shallow exit lanes",
+    "protocol_slug": "dexnova",
+    "protocol": "DexNova",
+    "chain": "Base",
+    "severity": "normal",
+    "status": "resolved",
+    "confidence": 0.66,
+    "loss_estimate_usd": 420000,
+    "owner": "ops-demo",
+    "detected_at": "2026-05-20T10:21:00Z",
+    "summary": "Execution slippage rose beyond expected band for mid-sized swaps while quote quality deteriorated on two routing paths.",
+    "recommended_action": "Inspect router depth sources and compare aggregator fallback routes.",
+    "runbook": "dex-slippage-response",
+    "timeline": [
+      {
+        "ts": "2026-05-20T10:21:00Z",
+        "event": "Slippage anomaly detected",
+        "actor": "LiquidityScout"
+      },
+      {
+        "ts": "2026-05-20T11:45:00Z",
+        "event": "Incident resolved",
+        "actor": "ops-demo",
+        "note": "dashboard resolve"
+      }
+    ]
+  },
+  {
+    "id": "INC-2409",
+    "title": "LQD Finance liquidation risk remains elevated after partial oracle recovery",
+    "protocol_slug": "lqd-finance",
+    "protocol": "LQD Finance",
+    "chain": "Ethereum",
+    "severity": "critical",
+    "status": "escalated",
+    "confidence": 0.91,
+    "loss_estimate_usd": 8700000,
+    "owner": "lead-operator",
+    "detected_at": "2026-05-20T10:42:00Z",
+    "summary": "Oracle spread narrowed but liquidation backlog still threatens top borrower segments under fast market reversal.",
+    "recommended_action": "Keep emergency monitoring active and widen liquidation throttles.",
+    "runbook": "liquidation-cascade-response",
+    "timeline": [
+      {
+        "ts": "2026-05-20T10:42:00Z",
+        "event": "Escalation triggered",
+        "actor": "Verifier"
+      }
+    ]
+  },
+  {
+    "id": "INC-2410",
+    "title": "Governex delegate concentration raises governance capture concern",
+    "protocol_slug": "governex",
+    "protocol": "Governex",
+    "chain": "Optimism",
+    "severity": "elevated",
+    "status": "new",
+    "confidence": 0.72,
+    "loss_estimate_usd": 1100000,
+    "owner": "unassigned",
+    "detected_at": "2026-05-20T09:03:00Z",
+    "summary": "Vote influence consolidated across related delegates faster than historical norms before key treasury parameter proposal.",
+    "recommended_action": "Map delegate links and apply governance risk review.",
+    "runbook": "governance-capture-response",
+    "timeline": [
+      {
+        "ts": "2026-05-20T09:03:00Z",
+        "event": "Delegate concentration anomaly",
+        "actor": "GovernanceRisk"
+      }
+    ]
+  },
+  {
+    "id": "INC-2411",
+    "title": "PegWatch USD redemption queue lengthens after liquidity retreat",
+    "protocol_slug": "pegwatch",
+    "protocol": "PegWatch USD",
+    "chain": "Arbitrum",
+    "severity": "elevated",
+    "status": "monitoring",
+    "confidence": 0.78,
+    "loss_estimate_usd": 1750000,
+    "owner": "ops-sentry",
+    "detected_at": "2026-05-20T11:02:00Z",
+    "summary": "Exit liquidity deteriorated while redemption requests climbed, increasing pressure on peg restoration path.",
+    "recommended_action": "Throttle large redemptions and provision backup liquidity lanes.",
+    "runbook": "stablecoin-liquidity-defense",
+    "timeline": [
+      {
+        "ts": "2026-05-20T11:02:00Z",
+        "event": "Redemption queue anomaly detected",
+        "actor": "LiquidityScout"
+      }
+    ]
+  },
+  {
+    "id": "INC-2412",
+    "title": "BridgePulse relayer lag risks delayed settlement finality",
+    "protocol_slug": "bridgepulse",
+    "protocol": "BridgePulse",
+    "chain": "Polygon",
+    "severity": "normal",
+    "status": "triaged",
+    "confidence": 0.64,
+    "loss_estimate_usd": 310000,
+    "owner": "bridge-ops",
+    "detected_at": "2026-05-20T08:11:00Z",
+    "summary": "Relayer processing delay widened beyond internal SLO while pending messages accumulated across one route.",
+    "recommended_action": "Scale relayer workers and inspect validator confirmation path.",
+    "runbook": "relayer-lag-response",
+    "timeline": [
+      {
+        "ts": "2026-05-20T08:11:00Z",
+        "event": "Relayer lag warning",
+        "actor": "Verifier"
+      }
     ]
   }
 ]

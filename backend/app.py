@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from pathlib import Path
 import json
 from typing import Dict, Any, Optional
@@ -10,11 +10,11 @@ from .swarm import build_swarm, run_swarm
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 
-app = FastAPI(title="DeFi Sentinel Swarm", version="0.2.0")
+app = FastAPI(title="DeFi Sentinel Swarm", version="0.3.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -22,7 +22,7 @@ app.mount("/app", StaticFiles(directory=str(BASE_DIR / "frontend"), html=True), 
 
 class Scenario(BaseModel):
     name: str = "baseline"
-    inputs: Dict[str, Any] = {}
+    inputs: Dict[str, Any] = Field(default_factory=dict)
 
 class OperatorActionBody(BaseModel):
     actor: str = "ops-bot"
@@ -39,9 +39,28 @@ def save_json(name: str, data):
         json.dump(data, f, indent=2)
 
 
+def sync_queue_from_incidents(incidents):
+    queue = []
+    for item in incidents:
+        if item["status"] == "resolved":
+            continue
+        queue.append({
+            "incident_id": item["id"],
+            "protocol": item["protocol"],
+            "severity": item["severity"],
+            "status": item["status"],
+            "age_minutes": 90,
+            "owner": item["owner"],
+            "sla_risk": "high" if item["severity"] == "critical" else "medium" if item["severity"] == "elevated" else "low",
+            "next_action": item["recommended_action"],
+        })
+    save_json("operator_queue.json", queue)
+    return queue
+
+
 @app.get("/health")
 def health():
-    return {"ok": True, "service": "defi-sentinel-swarm", "version": "0.2.0", "frontend": "/app"}
+    return {"ok": True, "service": "defi-sentinel-swarm", "version": "0.3.0", "frontend": "/app"}
 
 
 @app.get("/api/v1/overview")
@@ -107,6 +126,7 @@ def acknowledge_incident(incident_id: str, body: OperatorActionBody):
     if not found:
         raise HTTPException(status_code=404, detail="incident not found")
     save_json("incidents.json", items)
+    sync_queue_from_incidents(items)
     return {"ok": True, "item": found}
 
 
@@ -129,6 +149,7 @@ def resolve_incident(incident_id: str, body: OperatorActionBody):
     if not found:
         raise HTTPException(status_code=404, detail="incident not found")
     save_json("incidents.json", items)
+    sync_queue_from_incidents(items)
     return {"ok": True, "item": found}
 
 
