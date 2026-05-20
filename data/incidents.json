@@ -1,0 +1,80 @@
+[
+  {
+    "id":"INC-2401",
+    "title":"Oracle deviation drives liquidation cluster on LQD Finance",
+    "protocol_slug":"lqd-finance",
+    "protocol":"LQD Finance",
+    "chain":"Ethereum",
+    "severity":"critical",
+    "status":"new",
+    "confidence":0.93,
+    "loss_estimate_usd":12400000,
+    "owner":"unassigned",
+    "detected_at":"2026-05-20T09:14:00Z",
+    "summary":"Oracle price feed drifted 7.9% from reference markets while collateral liquidations accelerated across top vault cohorts.",
+    "recommended_action":"Pause risky market, validate oracle quorum, publish incident notice, and widen collateral buffers.",
+    "runbook":"oracle-desync-critical",
+    "timeline":[
+      {"ts":"2026-05-20T09:14:00Z","event":"Oracle deviation breached threshold","actor":"OracleGuard"},
+      {"ts":"2026-05-20T09:17:00Z","event":"Liquidation cluster detected","actor":"LiquidationMapper"}
+    ]
+  },
+  {
+    "id":"INC-2402",
+    "title":"Stablecoin peg stress building on PegWatch USD",
+    "protocol_slug":"pegwatch",
+    "protocol":"PegWatch USD",
+    "chain":"Arbitrum",
+    "severity":"elevated",
+    "status":"acknowledged",
+    "confidence":0.87,
+    "loss_estimate_usd":3900000,
+    "owner":"ops-sentry",
+    "detected_at":"2026-05-20T08:42:00Z",
+    "summary":"Deviation expanded to 2.8% while liquidity depth on primary exit pools fell 18% within one hour.",
+    "recommended_action":"Increase monitoring cadence, rebalance liquidity routing, notify treasury operations.",
+    "runbook":"stablecoin-depeg-response",
+    "timeline":[
+      {"ts":"2026-05-20T08:42:00Z","event":"Peg deviation crossed elevated threshold","actor":"OracleGuard"},
+      {"ts":"2026-05-20T08:49:00Z","event":"Incident acknowledged","actor":"ops-sentry"}
+    ]
+  },
+  {
+    "id":"INC-2403",
+    "title":"Governance vote may loosen liquidation guardrails",
+    "protocol_slug":"governex",
+    "protocol":"Governex",
+    "chain":"Optimism",
+    "severity":"elevated",
+    "status":"triaged",
+    "confidence":0.79,
+    "loss_estimate_usd":2200000,
+    "owner":"risk-ops",
+    "detected_at":"2026-05-20T07:56:00Z",
+    "summary":"Emergency proposal introduces more aggressive borrowing caps without staggered rollout protections.",
+    "recommended_action":"Review governance proposal, run stress simulation, and prepare circuit-breaker response.",
+    "runbook":"governance-parameter-shift",
+    "timeline":[
+      {"ts":"2026-05-20T07:56:00Z","event":"Proposal risk flagged","actor":"GovernanceRisk"}
+    ]
+  },
+  {
+    "id":"INC-2404",
+    "title":"Whale withdrawals compress LendGrid pool depth",
+    "protocol_slug":"lendgrid",
+    "protocol":"LendGrid",
+    "chain":"Ethereum",
+    "severity":"elevated",
+    "status":"new",
+    "confidence":0.81,
+    "loss_estimate_usd":1800000,
+    "owner":"unassigned",
+    "detected_at":"2026-05-20T10:04:00Z",
+    "summary":"Top three wallets removed 18% of active pool liquidity in twelve minutes, raising slippage and insolvency sensitivity.",
+    "recommended_action":"Alert treasury desk, monitor liquidity backfill, and review borrow concentration.",
+    "runbook":"liquidity-crunch-response",
+    "timeline":[
+      {"ts":"2026-05-20T10:04:00Z","event":"Liquidity withdrawal anomaly detected","actor":"LiquidityScout"}
+    ]
+  }
+]

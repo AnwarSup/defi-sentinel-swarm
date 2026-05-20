@@ -1,0 +1,21 @@
+{
+  "total_monitored_tvl_usd": 1840000000,
+  "active_incidents": 7,
+  "alerts_24h": 41,
+  "protocols_monitored": 8,
+  "chains_monitored": 5,
+  "mtta_minutes": 11,
+  "mttr_minutes": 47,
+  "risk_distribution": [
+    {"label": "critical", "value": 2},
+    {"label": "elevated", "value": 5},
+    {"label": "normal", "value": 21}
+  ],
+  "alert_volume": [12, 15, 13, 17, 24, 20, 22, 31, 28, 36, 33, 41],
+  "tvl_timeseries": [1.92, 1.94, 1.91, 1.89, 1.85, 1.83, 1.84],
+  "top_risks": [
+    "oracle deviation on stablecoin venues",
+    "liquidity withdrawal on lending pools",
+    "governance parameter escalation risk"
+  ]
+}

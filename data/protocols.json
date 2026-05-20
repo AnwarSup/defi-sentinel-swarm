@@ -1,0 +1,10 @@
+[
+  {"slug":"lqd-finance","name":"LQD Finance","chain":"Ethereum","tvl_usd":420000000,"risk_score":82,"risk_level":"critical","last_event":"Oracle deviation + liquidation buildup"},
+  {"slug":"pegwatch","name":"PegWatch USD","chain":"Arbitrum","tvl_usd":280000000,"risk_score":74,"risk_level":"elevated","last_event":"Stablecoin depeg pressure"},
+  {"slug":"vaultmesh","name":"VaultMesh","chain":"Base","tvl_usd":150000000,"risk_score":61,"risk_level":"elevated","last_event":"Liquidity outflow anomaly"},
+  {"slug":"governex","name":"Governex","chain":"Optimism","tvl_usd":205000000,"risk_score":58,"risk_level":"elevated","last_event":"Emergency vote parameter change"},
+  {"slug":"bridgepulse","name":"BridgePulse","chain":"Polygon","tvl_usd":97000000,"risk_score":44,"risk_level":"normal","last_event":"Bridge netflow stable"},
+  {"slug":"lendgrid","name":"LendGrid","chain":"Ethereum","tvl_usd":310000000,"risk_score":66,"risk_level":"elevated","last_event":"Whale withdrawal cluster"},
+  {"slug":"dexnova","name":"DexNova","chain":"Base","tvl_usd":130000000,"risk_score":39,"risk_level":"normal","last_event":"Spread normal"},
+  {"slug":"yieldforge","name":"YieldForge","chain":"Arbitrum","tvl_usd":248000000,"risk_score":53,"risk_level":"elevated","last_event":"Yield routing concentration risk"}
+]

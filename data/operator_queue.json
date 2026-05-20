@@ -1,0 +1,6 @@
+[
+  {"incident_id":"INC-2401","protocol":"LQD Finance","severity":"critical","status":"new","age_minutes":138,"owner":"unassigned","sla_risk":"high","next_action":"Acknowledge + open oracle desync runbook"},
+  {"incident_id":"INC-2402","protocol":"PegWatch USD","severity":"elevated","status":"acknowledged","age_minutes":170,"owner":"ops-sentry","sla_risk":"medium","next_action":"Track peg recovery"},
+  {"incident_id":"INC-2403","protocol":"Governex","severity":"elevated","status":"triaged","age_minutes":216,"owner":"risk-ops","sla_risk":"medium","next_action":"Run governance simulation"},
+  {"incident_id":"INC-2404","protocol":"LendGrid","severity":"elevated","status":"new","age_minutes":88,"owner":"unassigned","sla_risk":"medium","next_action":"Assess liquidity refill probability"}
+]
